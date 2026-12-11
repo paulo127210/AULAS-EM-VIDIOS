@@ -13,6 +13,7 @@ js/config.js      senha de edição e repositório do GitHub
 data/videos.js    conteúdo: destaque, categorias e vídeos
 js/github.js      gravação do data/videos.js direto no GitHub
 js/app.js         lógica (exibição, busca, player, modo de edição)
+package.json      só informa à Vercel a versão do Node (o site não tem build)
 ```
 
 ## Como o site funciona
@@ -63,4 +64,5 @@ Reestruturação completa do site.
 - Visual novo em fileiras de cartões, com player em janela, busca e layout para celular.
 - O site carregava cerca de 70 vídeos de uma vez. Agora cada vídeo só carrega ao ser aberto.
 - Modo de edição com senha, campo para colar link do YouTube e gravação direto no GitHub.
+- `package.json` com Node 26.x, porque a Vercel deixou de aceitar o Node 20.x configurado no projeto.
 - Conteúdo corrigido: 7 aulas de HTML/CSS que estavam em Algoritmos foram para HTML5 e CSS3; as aulas de HTML foram colocadas na ordem do curso; foram removidas as aulas repetidas ("Parágrafos e Quebras" e "Curso Completo de HTML", que tinha o mesmo vídeo da primeira aula) e o item "Link 7", que não tinha vídeo; os vídeos sem título ("Link 14" a "Link 17" e um sem nome) passam a mostrar o título do YouTube; foram corrigidos "MQL" (MySQL), "TRUCATE" (TRUNCATE), "Inserido" (Inserindo) e "ALGORITIMO" (Algoritmos).
