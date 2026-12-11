@@ -75,19 +75,27 @@
     return f;
   }
 
-  // Título do vídeo pelo oEmbed (noembed.com libera o acesso pelo navegador)
+  // Título do vídeo pelo oEmbed
   const cacheTitulos = (() => { try { return JSON.parse(ler(CHAVE_TITULOS) || "{}"); } catch (e) { return {}; } })();
   async function buscarTitulo(id) {
     if (cacheTitulos[id]) return cacheTitulos[id];
-    try {
-      const r = await fetch("https://noembed.com/embed?url=" + encodeURIComponent(linkVideo(id)));
-      const j = await r.json();
-      if (j && j.title) {
-        cacheTitulos[id] = j.title;
-        gravar(CHAVE_TITULOS, JSON.stringify(cacheTitulos));
-        return j.title;
-      }
-    } catch (e) { /* sem rede */ }
+    // Primeiro o oEmbed do próprio YouTube; se falhar, o noembed.com
+    const fontes = [
+      "https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(linkVideo(id)),
+      "https://noembed.com/embed?url=" + encodeURIComponent(linkVideo(id))
+    ];
+    for (const url of fontes) {
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && j.title) {
+          cacheTitulos[id] = j.title;
+          gravar(CHAVE_TITULOS, JSON.stringify(cacheTitulos));
+          return j.title;
+        }
+      } catch (e) { /* tenta a próxima fonte */ }
+    }
     return "";
   }
 

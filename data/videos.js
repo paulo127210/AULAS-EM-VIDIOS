@@ -28,10 +28,10 @@ window.DADOS = {
         { "id": "EC_1ZtXsUtA", "titulo": "Aprenda a usar o phpMyAdmin (parte 2)" },
         { "id": "GaOlyL3Uv9M", "titulo": "SELECT (parte 1)" },
         { "id": "q4hPo83-Buo", "titulo": "SELECT (parte 2)" },
-        { "id": "ocyVJ9gRUaE", "titulo": "" },
-        { "id": "8fxKJWJcRTw", "titulo": "" },
-        { "id": "paZNDJAPT4E", "titulo": "" },
-        { "id": "jx2ne8iZMOA", "titulo": "" }
+        { "id": "ocyVJ9gRUaE", "titulo": "SELECT (parte 3)" },
+        { "id": "8fxKJWJcRTw", "titulo": "Modelo relacional" },
+        { "id": "paZNDJAPT4E", "titulo": "Chaves estrangeiras e JOIN" },
+        { "id": "jx2ne8iZMOA", "titulo": "INNER JOIN com várias tabelas" }
       ]
     },
     {
@@ -60,7 +60,7 @@ window.DADOS = {
         { "id": "HaSgt1hK2Fs", "titulo": "Semântica na HTML5 é importante" },
         { "id": "T-d_hsO3hUI", "titulo": "Negrito e itálico do jeito certo" },
         { "id": "8TgKFYkcO5Y", "titulo": "Formatações adicionais em HTML" },
-        { "id": "4ynvsrkamt8", "titulo": "" },
+        { "id": "4ynvsrkamt8", "titulo": "Citações e códigos" },
         { "id": "JlE0pzESf5g", "titulo": "Listas OL e UL" },
         { "id": "Ez1kgIyoGuE", "titulo": "Listas mistas e de definição" },
         { "id": "LeOVXQDsAIY", "titulo": "Links e âncoras em HTML5" },
