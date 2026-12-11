@@ -4,8 +4,9 @@
  * - Mostra o destaque e as categorias em fileiras de cartões (miniatura do YouTube).
  * - O vídeo só carrega quando a aula é aberta, por isso a página fica leve.
  * - Busca por título.
- * - Modo de edição (com senha): colar link do YouTube, escolher a categoria,
- *   editar, mover, excluir, criar categorias e escolher o destaque.
+ * - Campo "Adicionar vídeo" sempre visível: colar link do YouTube e escolher a categoria
+ *   (pede a senha na hora de adicionar).
+ * - Modo de edição (com senha): editar, mover, excluir, criar categorias e escolher o destaque.
  * - "Salvar" grava o data/videos.js no GitHub (token) ou, sem token, só neste navegador.
  */
 (function () {
@@ -231,7 +232,6 @@
   function desenhar() {
     document.body.classList.toggle("editando", editando);
     $("barra-edicao").hidden = !editando;
-    $("adicionar").hidden = !editando;
     $("btn-editar").hidden = editando;
     $("btn-github").textContent = GitHub.temToken() ? "🔑 GitHub conectado" : "🔑 Conectar GitHub";
     desenharDestaque();
@@ -304,7 +304,9 @@
     if (!ok) { $("erro-login").hidden = false; return; }
     $("login").close();
     entrarEdicao();
+    if (adicionarDepoisDoLogin) { adicionarDepoisDoLogin = false; $("form-adicionar").requestSubmit(); }
   });
+  $("login").addEventListener("close", () => { if (!editando) adicionarDepoisDoLogin = false; });
 
   $("btn-sair").addEventListener("click", () => {
     if (alterado && !confirm("Há alterações que não foram publicadas no GitHub. Elas continuam guardadas neste navegador. Sair mesmo assim?")) return;
@@ -346,9 +348,18 @@
     if (nova) $("nome-categoria-nova").focus();
   });
 
+  let adicionarDepoisDoLogin = false;
   $("form-adicionar").addEventListener("submit", (ev) => {
     ev.preventDefault();
     if (!idNovo) return;
+    // Sem estar no modo de edição, pede a senha e depois adiciona
+    if (!editando) {
+      adicionarDepoisDoLogin = true;
+      $("senha").value = "";
+      $("erro-login").hidden = true;
+      $("login").showModal();
+      return;
+    }
     const titulo = $("titulo-novo").value.trim();
     if (!titulo) { $("titulo-novo").focus(); return; }
     let cat = $("categoria-nova").value;

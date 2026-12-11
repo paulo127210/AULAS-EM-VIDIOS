@@ -28,11 +28,8 @@
   </div>
 
   <main>
-    <!-- Destaque -->
-    <section class="destaque" id="destaque"></section>
-
-    <!-- Campo para colar o link do YouTube (só no modo de edição) -->
-    <section class="adicionar" id="adicionar" hidden>
+    <!-- Campo para colar o link do YouTube (sempre visível; pede a senha ao adicionar) -->
+    <section class="adicionar" id="adicionar">
       <h2>Adicionar vídeo</h2>
       <form id="form-adicionar">
         <label for="link">Link do YouTube</label>
@@ -52,6 +49,10 @@
         </div>
       </form>
     </section>
+
+    <!-- Destaque -->
+    <section class="destaque" id="destaque"></section>
+
 
     <div id="categorias"></div>
     <p class="vazio" id="sem-resultado" hidden>Nenhuma aula encontrada.</p>

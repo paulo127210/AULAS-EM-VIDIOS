@@ -125,7 +125,7 @@ button, input, select { font: inherit; }
 
 /* Adicionar vídeo */
 .adicionar {
-  margin: 24px 4vw 0;
+  margin: 20px 4vw;
   padding: 20px;
   border-radius: var(--raio);
   background: var(--painel);
