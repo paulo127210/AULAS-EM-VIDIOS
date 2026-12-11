@@ -29,7 +29,7 @@ O quadro **Adicionar vídeo** fica no topo da página, logo abaixo do menu, e ap
 
 1. No quadro **Adicionar vídeo**, cole o link do YouTube. Funcionam os formatos `youtube.com/watch?v=`, `youtu.be/`, `shorts/`, `embed/` e `live/`.
 2. O site mostra o vídeo para conferir e preenche o título sozinho. Ajuste o título se quiser, escolha a categoria (ou **+ Nova categoria...**) e clique em **Adicionar à categoria**.
-3. Se você ainda não entrou no modo de edição, o site pede a senha nessa hora. A senha padrão é `aulas2026`. Depois da senha, o vídeo é adicionado.
+3. Se você ainda não entrou no modo de edição, o site pede a senha nessa hora. A senha padrão é `aulas2026`. Depois da senha, o vídeo é adicionado. O site aceita a senha mesmo com letra maiúscula ou espaço sobrando, que o teclado do celular às vezes coloca.
 4. Se o vídeo já estiver no site, aparece um aviso dizendo em qual categoria ele está.
 
 Para mudar a ordem, editar ou excluir vídeos, clique em **Editar** no topo e digite a mesma senha.
@@ -69,5 +69,6 @@ Reestruturação completa do site.
 - O site carregava cerca de 70 vídeos de uma vez. Agora cada vídeo só carrega ao ser aberto.
 - Modo de edição com senha, campo para colar link do YouTube e gravação direto no GitHub.
 - O quadro **Adicionar vídeo** passou a ficar sempre visível no topo da página e pede a senha na hora de adicionar.
+- A senha passou a ser aceita com letra maiúscula ou espaço sobrando (teclado do celular).
 - `package.json` com Node 26.x, porque a Vercel deixou de aceitar o Node 20.x configurado no projeto.
 - Conteúdo corrigido: 7 aulas de HTML/CSS que estavam em Algoritmos foram para HTML5 e CSS3; as aulas de HTML foram colocadas na ordem do curso; foram removidas as aulas repetidas ("Parágrafos e Quebras" e "Curso Completo de HTML", que tinha o mesmo vídeo da primeira aula) e o item "Link 7", que não tinha vídeo; os vídeos sem título receberam o título real do YouTube ("Link 14" a "Link 17" viraram SELECT parte 3, Modelo relacional, Chaves estrangeiras e JOIN e INNER JOIN com várias tabelas; o sem nome virou Citações e códigos); foram corrigidos "MQL" (MySQL), "TRUCATE" (TRUNCATE), "Inserido" (Inserindo) e "ALGORITIMO" (Algoritmos).

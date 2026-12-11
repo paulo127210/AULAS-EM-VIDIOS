@@ -300,7 +300,13 @@
   $("form-login").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     let ok = false;
-    try { ok = (await hashTexto($("senha").value)) === CONFIG.SENHA_HASH; } catch (e) { ok = false; }
+    // Aceita espaço sobrando e letra maiúscula colocada pelo teclado do celular
+    const digitada = $("senha").value.trim();
+    try {
+      for (const tentativa of [digitada, digitada.toLowerCase()]) {
+        if ((await hashTexto(tentativa)) === CONFIG.SENHA_HASH) { ok = true; break; }
+      }
+    } catch (e) { ok = false; }
     if (!ok) { $("erro-login").hidden = false; return; }
     $("login").close();
     entrarEdicao();
